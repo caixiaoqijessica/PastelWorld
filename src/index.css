@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* ── Pastel palette ── */
+:root {
+  --pastel-pink: #ffd6e8;
+  --pastel-lavender: #e8d5f5;
+  --pastel-mint: #d4f5e9;
+  --pastel-cream: #fff5f0;
+  --pastel-sky: #d6eeff;
+  --text-soft: #6b5b7b;
+  --text-title: #5a3d6e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Quicksand', system-ui, sans-serif;
+  color: var(--text-soft);
+}
+
+/* ── App layout ── */
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft gradient layer behind the canvas */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    160deg,
+    var(--pastel-cream) 0%,
+    var(--pastel-pink) 35%,
+    var(--pastel-lavender) 65%,
+    var(--pastel-sky) 100%
+  );
+}
+
+/* 3D canvas fills the viewport */
+.scene-canvas {
+  position: fixed !important;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ── Loading overlay ── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(255, 245, 250, 0.5);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--pastel-lavender);
+  border-top-color: #c49bd4;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-title);
+  letter-spacing: 0.03em;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Hero overlay ── */
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hero-overlay--hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  pointer-events: auto;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 8px 32px rgba(200, 160, 220, 0.2),
+    0 2px 8px rgba(255, 200, 220, 0.15);
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-title);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 2px 12px rgba(200, 150, 220, 0.3);
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.model-hint {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #9b7aad;
+  background: rgba(255, 230, 245, 0.5);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.model-hint code {
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  color: #7a5a8e;
+}
+
+/* Enter World button */
+.enter-btn {
+  display: inline-block;
+  padding: 0.75rem 2.2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #e8a4d0, #c49bd4, #a8c8f0);
+  box-shadow: 0 4px 20px rgba(200, 150, 220, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enter-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 28px rgba(200, 150, 220, 0.55);
+}
+
+.enter-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Drag instruction */
+.drag-hint {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: fadeInUp 0.8s ease;
+  pointer-events: none;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .glass-card {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .enter-btn {
+    padding: 0.65rem 1.8rem;
+    font-size: 0.95rem;
+  }
+
+  .drag-hint {
+    bottom: 1.2rem;
+    font-size: 0.78rem;
+  }
+}
